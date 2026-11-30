@@ -3186,6 +3186,72 @@
     "updatedAt": "2026-11-09T12:34:00Z"
   },
   {
+    "id": "vibrantgio-mvu",
+    "name": "mvu (vibrantgio)",
+    "language": "Go",
+    "elmFamily": false,
+    "targets": ["desktop"],
+    "tier": "full",
+    "repo": "https://github.com/vibrantgio/mvu",
+    "summary": "A small Model-View-Update runtime for the Gio desktop toolkit in Go, with commands as rx observables and a MessageOp that sends messages from layout code.",
+    "snippetSource": "https://github.com/vibrantgio/mvu/blob/master/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "managed",
+      "ports": "managed"
+    },
+    "notes": [
+      "mvu.Run(w, init, update, view) takes init func() (Model, Command), update func(Model, Message) (Model, Command) and view func(Model) layout.Widget; the model is a typed value that update returns (loop.go).",
+      "Message is any, matched with a type switch in update; the view sends one with mvu.MessageOp{Message: ...}.Add(gtx.Ops), which the window collects during the frame and feeds to the loop.",
+      "Command is a struct around an rx.Observable[Message] that the loop runs with MergeMap and pipes back into update: mvu.Do runs a func() (Message, error) and sends its message, DoNothing, DoConcurrent and DoSequence combine them (command.go).",
+      "No subscription function: a long-running stream is a Command whose observable keeps emitting messages, which the runner stops when the loop ends; a timer is a command that update issues again.",
+      "mvu.Loop(messages, init, update) takes the observable of messages the host feeds in and returns the observable of models, for an app that owns its rendering.",
+      "New: the first Go entry for the desktop (the Gio toolkit); bubbletea, phoenix, limoni and tview are TUIs, and masc is for the browser."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-11-30T17:38:07Z",
+    "stars": 0,
+    "createdAt": "2021-08-18T12:22:10Z",
+    "updatedAt": "2026-11-25T16:20:00Z"
+  },
+  {
+    "id": "chai",
+    "name": "Chai",
+    "language": "Swift",
+    "elmFamily": false,
+    "targets": ["tui"],
+    "tier": "full",
+    "repo": "https://github.com/mjKosmic/chai",
+    "summary": "A Swift terminal UI framework after Bubble Tea, on Swift concurrency with no runtime dependencies: a value model, commands that run as tasks, and a layout of stacks and frames.",
+    "snippetSource": "https://github.com/mjKosmic/chai/blob/main/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "managed",
+      "ports": "managed"
+    },
+    "notes": [
+      "A program is a struct that conforms to the Model protocol: initialize() -> Command?, mutating func update(_ msg: any Message) -> Command? and a body that the event loop renders after every message; the model is a value type changed in place by update, as in Bubble Tea (ARCHITECTURE.md).",
+      "Messages conform to the marker protocol Message (KeyMsg, WindowSizeMsg, your own), matched with as? or a switch in update.",
+      "Command is an enum the runtime runs: perform (an async closure whose result comes back as a message, each in its own Task), batch, sequence, quit, setWindowTitle, clearScreen and requestWindowSize (Sources/Chai/Core/Command.swift).",
+      "No subscription function: Command.tick and Command.every return a perform that delivers one message, which update returns again to keep a timer going; key and resize events arrive as messages.",
+      "Program.send(_:) feeds messages from outside the program, buffered until run() starts.",
+      "New: the first Swift entry for the terminal; TCA, Mobius.swift, Actomaton and Swiftea are for apps on iOS and macOS."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-11-30T17:38:07Z",
+    "stars": 0,
+    "createdAt": "2026-02-24T02:58:19Z",
+    "updatedAt": "2026-10-29T21:38:58Z"
+  },
+  {
     "id": "monad-oak",
     "name": "Oak (Monad)",
     "language": "Monad",
