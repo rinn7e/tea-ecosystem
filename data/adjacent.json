@@ -1220,6 +1220,39 @@
     "stars": 1604
   },
   {
+    "id": "gratify",
+    "name": "Gratify",
+    "language": "TypeScript",
+    "elmFamily": false,
+    "targets": ["web"],
+    "tier": "adjacent",
+    "repo": "https://github.com/ara3d/gratify",
+    "website": "https://ara3d.github.io/gratify/",
+    "summary": "A TypeScript MVU library that paints the whole UI on one canvas, where every change of state animates on its own through springs; update returns only the next state.",
+    "snippetSource": "https://github.com/ara3d/gratify/blob/main/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "missing",
+      "sub": "missing",
+      "ports": "managed"
+    },
+    "notes": [
+      "Misses Cmd and Sub: the AppSpec that mount takes is init, update(doc, intent): Doc, view(doc): Element and the optional hooks ambient and onCommit, so update returns no effects and nothing declares a source; work outside the loop calls dispatch on the runtime (src/gratify/runtime.ts).",
+      "The model is a plain immutable Doc, and messages are a typed Intent union of your own, which interactors (Press, Drag1D, Keys, Gesture) emit from the view.",
+      "view is a pure function from the Doc to a tree of keyed elements, reconciled with the retained canvas scene, whose animated channels (hover, press, enter, exit) are the state of the framework, not of the app.",
+      "onCommit(doc, prev) observes each committed change but returns no work, and ambient(doc, time) only keeps the frame loop awake for motion.",
+      "mount returns a Runtime whose dispatch sends an intent in from the host."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-11-30T17:38:07Z",
+    "stars": 11,
+    "createdAt": "2026-07-14T03:31:06Z",
+    "updatedAt": "2026-10-03T22:08:09Z"
+  },
+  {
     "id": "edifice",
     "name": "Edifice",
     "language": "Python",
