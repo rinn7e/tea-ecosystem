@@ -3293,6 +3293,7 @@
     "tier": "superset",
     "repo": "https://github.com/Effect-TS/effect",
     "source": "https://github.com/Effect-TS/effect/tree/main/packages/effect/src/ui",
+    "website": "https://ui.effect.website",
     "originRepo": "https://github.com/Effect-TS/ui",
     "summary": "The frontend framework of Effect, grown out of Foldkit: each component is a TEA program with Schema types, pure update and Commands as values, composed into an app with Layers.",
     "snippetSource": "https://github.com/Effect-TS/effect/blob/main/ai-docs/src/90_ui/01_basics/01_component.ts",
@@ -3318,6 +3319,7 @@
     "discoveredAt": "2026-12-02T01:58:16Z",
     "createdAt": "2019-11-13T12:49:21Z",
     "stars": 17802,
-    "updatedAt": "2026-12-02T01:57:23Z"
+    "updatedAt": "2026-12-02T01:57:23Z",
+    "logo": "effect-ui.webp"
   }
 ]
