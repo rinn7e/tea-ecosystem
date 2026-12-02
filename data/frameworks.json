@@ -887,7 +887,8 @@
       "update returns { model, commands? }; a Command is a named Effect value (Command.define) that the runtime forks and whose result comes back as a Message (https://github.com/foldkit/foldkit/blob/main/packages/foldkit/src/update/update.ts).",
       "Subscription.make takes modelToDependencies and dependenciesToStream; the runtime diffs the dependencies after each Model change and restarts the Effect Stream only when they change.",
       "Port.inbound and Port.outbound are Schema-typed channels to the host, reached through the EmbedHandle of Runtime.embed.",
-      "All in on Effect by design; purity inside update is kept by convention and an oxlint plugin, not by the compiler."
+      "All in on Effect by design; purity inside update is kept by convention and an oxlint plugin, not by the compiler.",
+      "Succeeded by Effect UI (effect-ui): its README now asks new projects to start there, and 0.x gets fixes for critical bugs until Effect UI ships an upgrade guide (https://foldkit.dev/blog/foldkit-joins-effect)."
     ],
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
@@ -3282,5 +3283,41 @@
     "createdAt": "2026-04-08T21:06:28Z",
     "updatedAt": "2026-11-30T13:12:40Z",
     "stars": 9
+  },
+  {
+    "id": "effect-ui",
+    "name": "Effect UI",
+    "language": "TypeScript",
+    "elmFamily": false,
+    "targets": ["web", "ssr", "tui", "mobile"],
+    "tier": "superset",
+    "repo": "https://github.com/Effect-TS/effect",
+    "source": "https://github.com/Effect-TS/effect/tree/main/packages/effect/src/ui",
+    "originRepo": "https://github.com/Effect-TS/ui",
+    "summary": "The frontend framework of Effect, grown out of Foldkit: each component is a TEA program with Schema types, pure update and Commands as values, composed into an app with Layers.",
+    "snippetSource": "https://github.com/Effect-TS/effect/blob/main/ai-docs/src/90_ui/01_basics/01_component.ts",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "managed"
+    },
+    "notes": [
+      "Superset: every component keeps its own Model, update, view and Subscriptions in the runtime, and a parent passes it props and maps its events, never sending it a message; server rendering with hydration, a router, and hosts for the DOM, the terminal (OpenTUI) and React Native.",
+      "A component is Html.component({ name, props, model, message, events }).make({ init, update, view }), with the Model and the messages declared as Schemas (UiSchema.TaggedEnum) (packages/effect/src/ui/Component.ts).",
+      "update has one pure handler per message tag and returns a step: $.evolve(...) changes the Model, .run(command) issues a Command as data and .emit(event) reports to the parent.",
+      "A Command is a Command.Service whose Effect body returns a message of the component; the runtime runs it, and interrupts it when its component unmounts.",
+      "subscriptions reads the Model, and Subscription.make(name, deps, build) restarts its stream only when its dependencies change (packages/effect/src/ui/Subscription.ts).",
+      "No ports: BrowserHost.mountEffect returns the root, which the host can send messages to and give new props with setProps.",
+      "It moved from Effect-TS/ui, archived on 2026-12-01, into the effect package as effect/ui; every module is marked unstable and it is not yet released on npm."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-02T01:58:16Z",
+    "createdAt": "2019-11-13T12:49:21Z",
+    "stars": 17802,
+    "updatedAt": "2026-12-02T01:57:23Z"
   }
 ]
