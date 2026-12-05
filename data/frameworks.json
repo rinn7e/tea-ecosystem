@@ -3346,7 +3346,7 @@
       "A Task is a lazy value (Task.fromPromise, Task.fromCallback, Task.all, map, bimap, chain); its success or error is mapped to an action and dispatched (src/tasks/core.js). drainTasksForTesting and succeedTaskInTest test the reducer without running effects.",
       "No subscriptions function: Task.fromPromiseWithProgress gets an onProgress that the middleware wires to dispatch, so a long-running task sends many actions, and a timer is a delay task that the reducer re-issues.",
       "A middleware for Redux, so it has no view: the view comes from React-Redux; ports are managed through store.dispatch.",
-      "Written by Brian Ford at Uber; kepler.gl depends on it (@kepler.gl/reducers, @kepler.gl/tasks), which gives it about 16000 npm downloads a week. Last release 3.3.11 in May 2025."
+      "Written by Brian Ford at Uber; used by kepler.gl, the map visualization tool of Uber, which gives it about 16000 npm downloads a week. Last release 3.3.11 in May 2025."
     ],
     "verified": true,
     "discoveredAt": "2026-12-05T11:43:38Z",
