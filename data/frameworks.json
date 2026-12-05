@@ -3321,5 +3321,37 @@
     "stars": 17802,
     "updatedAt": "2026-12-02T01:57:23Z",
     "logo": "effect-ui.webp"
+  },
+  {
+    "id": "react-palm",
+    "name": "react-palm",
+    "language": "JavaScript",
+    "elmFamily": false,
+    "targets": ["web"],
+    "tier": "full",
+    "repo": "https://github.com/btford/react-palm",
+    "summary": "Elm-style Tasks for Redux: the reducer attaches lazy Task values to the state it returns with withTask, and taskMiddleware runs them and dispatches their results; the effect layer of kepler.gl.",
+    "snippetSource": "https://github.com/btford/react-palm/blob/master/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "missing",
+      "cmd": "native",
+      "sub": "managed",
+      "ports": "managed"
+    },
+    "notes": [
+      "update is the reducer: withTask(state, task) returns the state and queues the Task for this dispatch, and taskMiddleware runs the queue after the reducer and clears it; a Task created outside a reducer throws on the next dispatch (src/tasks/redux.js). The reducer runs no effect, and each withTask ports to the Cmd of an Elm update.",
+      "A Task is a lazy value (Task.fromPromise, Task.fromCallback, Task.all, map, bimap, chain); its success or error is mapped to an action and dispatched (src/tasks/core.js). drainTasksForTesting and succeedTaskInTest test the reducer without running effects.",
+      "No subscriptions function: Task.fromPromiseWithProgress gets an onProgress that the middleware wires to dispatch, so a long-running task sends many actions, and a timer is a delay task that the reducer re-issues.",
+      "A middleware for Redux, so it has no view: the view comes from React-Redux; ports are managed through store.dispatch.",
+      "Written by Brian Ford at Uber; kepler.gl depends on it (@kepler.gl/reducers, @kepler.gl/tasks), which gives it about 16000 npm downloads a week. Last release 3.3.11 in May 2025."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-05T11:43:38Z",
+    "createdAt": "2016-08-25T23:39:47Z",
+    "stars": 61,
+    "updatedAt": "2025-05-02T16:10:14Z"
   }
 ]
