@@ -369,14 +369,10 @@ export const isRecentlyAdded = (
 ): boolean =>
   addedDayOf(framework) > FIRST_LIST_DAY && addedDayOf(framework) >= recentSince
 
-// The picks of the maintainer: react-tea-cup, the library this site is
-// built with, then Indigo and Miso. The default order puts them right after
-// Elm, in this order, and their cards wear the ribbon "Featured".
-export const FEATURED_IDS: readonly string[] = [
-  'react-tea-cup',
-  'indigo',
-  'miso',
-]
+// The picks of the maintainer: for now only react-tea-cup, the library
+// this site is built with. The default order puts them right after Elm, in
+// this order, and their cards wear the ribbon "Featured".
+export const FEATURED_IDS: readonly string[] = ['react-tea-cup']
 
 // Its place among the picks, or after them all when it is not one
 export const featuredRankOf = (framework: Pick<Framework, 'id'>): number => {

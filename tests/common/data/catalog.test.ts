@@ -21,6 +21,7 @@ import {
 } from '@/common/data/catalog'
 import { repoKeyOf } from '@/common/data/rejected'
 import {
+  FEATURED_IDS,
   FIRST_LIST_DAY,
   hasPublicRepo,
   isLanguageEntry,
@@ -126,12 +127,9 @@ describe('data files', () => {
   })
 
   it('keep the picks of the maintainer right after Elm, in their order', () => {
-    expect(frameworks.slice(0, 4).map((f) => f.id)).toEqual([
-      'elm',
-      'react-tea-cup',
-      'indigo',
-      'miso',
-    ])
+    expect(
+      frameworks.slice(0, FEATURED_IDS.length + 1).map((f) => f.id),
+    ).toEqual(['elm', ...FEATURED_IDS])
   })
 
   it('name a logo file that exists in public/logo', () => {
