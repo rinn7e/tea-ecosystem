@@ -3353,5 +3353,139 @@
     "createdAt": "2016-08-25T23:39:47Z",
     "stars": 61,
     "updatedAt": "2025-05-02T16:10:14Z"
+  },
+  {
+    "id": "layoutz-haskell",
+    "name": "Layoutz (Haskell)",
+    "language": "Haskell",
+    "elmFamily": false,
+    "targets": ["tui"],
+    "tier": "full",
+    "repo": "https://github.com/mattlianje/layoutz",
+    "source": "https://github.com/mattlianje/layoutz/tree/master/layoutz-hs",
+    "logo": "layoutz.webp",
+    "summary": "A zero-dependency Haskell library for ANSI layouts and terminal plots, with an Elm-style runtime for inline or full-screen TUIs.",
+    "snippetSource": "https://github.com/mattlianje/layoutz/blob/master/layoutz-hs/examples/CounterDemo.hs",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "missing"
+    },
+    "notes": [
+      "LayoutzApp holds appInit :: (model, Cmd msg), appUpdate :: msg -> model -> (model, Cmd msg), appSubscriptions :: model -> Sub msg and appView; the runtime reads the subscriptions from the model again on every loop (https://github.com/mattlianje/layoutz/blob/master/layoutz-hs/Layoutz.hs).",
+      "Cmd is a list of IO actions the runtime runs, each giving back an optional message (cmdTask, cmdFire, cmdAfterMs, cmdFocus); Sub covers keys, timers, focus changes and animation frames.",
+      "No ports: run returns the final model, with no handle to send messages in; outside input goes through cmdTask.",
+      "View, Cmd and Sub are Functors, so a child component embeds with fmap ChildMsg; views carry click and scroll messages for the mouse.",
+      "One of four ports of layoutz in one repository, with Haskell, Scala, OCaml and Clojure kept close in API."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-07T18:47:21Z",
+    "createdAt": "2025-07-05T21:46:18Z",
+    "updatedAt": "2026-12-02T06:06:25Z",
+    "stars": 401
+  },
+  {
+    "id": "layoutz-scala",
+    "name": "Layoutz (Scala)",
+    "language": "Scala",
+    "elmFamily": false,
+    "targets": ["tui"],
+    "tier": "full",
+    "repo": "https://github.com/mattlianje/layoutz",
+    "source": "https://github.com/mattlianje/layoutz/tree/master/layoutz-scala",
+    "logo": "layoutz.webp",
+    "summary": "A zero-dependency Scala library for ANSI layouts and terminal plots, with an Elm-style runtime for inline or full-screen TUIs.",
+    "snippetSource": "https://github.com/mattlianje/layoutz/blob/master/layoutz-scala/examples/CounterApp.scala",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "missing"
+    },
+    "notes": [
+      "LayoutzApp[State, Message] defines init: (State, Cmd[Message]), update(msg, state): (State, Cmd[Message]), subscriptions(state): Sub[Message] and view(state): Element (https://github.com/mattlianje/layoutz/blob/master/layoutz-scala/src-jvm-native/Runtime.scala).",
+      "Cmd and Sub are sealed traits the runtime interprets: Cmd.task, Cmd.afterMs, file, HTTP and clipboard commands; Sub.onKeyPress, Sub.time.everyMs, Sub.file.watch and Sub.http.pollMs.",
+      "No ports: run returns Unit, so the host has no handle to send messages in.",
+      "The layout DSL builds for the JVM, Scala.js and Scala Native; the TUI runtime is for the JVM and Native.",
+      "One of four ports of layoutz in one repository, with Haskell, Scala, OCaml and Clojure kept close in API."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-07T18:47:21Z",
+    "createdAt": "2025-07-05T21:46:18Z",
+    "updatedAt": "2026-12-02T06:06:25Z",
+    "stars": 401
+  },
+  {
+    "id": "layoutz-ocaml",
+    "name": "Layoutz (OCaml)",
+    "language": "OCaml",
+    "elmFamily": false,
+    "targets": ["tui"],
+    "tier": "full",
+    "repo": "https://github.com/mattlianje/layoutz",
+    "source": "https://github.com/mattlianje/layoutz/tree/master/layoutz-ocaml",
+    "logo": "layoutz.webp",
+    "summary": "A zero-dependency OCaml library for ANSI layouts and terminal plots, with an Elm-style runtime for interactive TUIs.",
+    "snippetSource": "https://github.com/mattlianje/layoutz/blob/master/layoutz-ocaml/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "missing"
+    },
+    "notes": [
+      "The app is a record of init : 'state * 'msg cmd, update : 'msg -> 'state -> 'state * 'msg cmd, subscriptions : 'state -> 'msg sub and view (https://github.com/mattlianje/layoutz/blob/master/layoutz-ocaml/lib/layoutz.ml).",
+      "cmd is a variant the runtime runs (CmdTask, CmdAfterMs, CmdBatch, CmdExit); sub covers key presses and timers, read from the state on every tick.",
+      "No ports: run_app returns unit and run_app_final the last state, with no handle to send messages in.",
+      "One of four ports of layoutz in one repository, with Haskell, Scala, OCaml and Clojure kept close in API."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-07T18:47:21Z",
+    "createdAt": "2025-07-05T21:46:18Z",
+    "updatedAt": "2026-12-02T06:06:25Z",
+    "stars": 401
+  },
+  {
+    "id": "layoutz-clojure",
+    "name": "Layoutz (Clojure)",
+    "language": "Clojure",
+    "elmFamily": false,
+    "targets": ["tui"],
+    "tier": "full",
+    "repo": "https://github.com/mattlianje/layoutz",
+    "source": "https://github.com/mattlianje/layoutz/tree/master/layoutz-clj",
+    "logo": "layoutz.webp",
+    "summary": "A zero-dependency Clojure library for ANSI layouts and terminal plots, with an Elm-style runtime for interactive TUIs.",
+    "snippetSource": "https://github.com/mattlianje/layoutz/blob/master/layoutz-clj/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "missing"
+    },
+    "notes": [
+      "run-app takes a map of :init, :update (fn [msg state] -> [state cmd]), :subscriptions (fn [state] -> sub) and :view (https://github.com/mattlianje/layoutz/blob/master/layoutz-clj/src/layoutz/core.clj).",
+      "Commands and subscriptions are data maps the runtime runs (cmd-task, cmd-after-ms, cmd-batch, cmd-exit; sub-key-press, sub-every-ms), and messages are plain values such as keywords.",
+      "No ports: run-app returns the final state, with no handle to send messages in.",
+      "One of four ports of layoutz in one repository, with Haskell, Scala, OCaml and Clojure kept close in API."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-07T18:47:21Z",
+    "createdAt": "2025-07-05T21:46:18Z",
+    "updatedAt": "2026-12-02T06:06:25Z",
+    "stars": 401
   }
 ]

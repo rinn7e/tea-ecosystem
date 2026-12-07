@@ -147,6 +147,7 @@ const logos: Record<string, LanguageLogo> = {
   'Kotlin and Swift': logoOf(siKotlin),
   Dart: logoOf(siDart),
   Python: logoOf(siPython),
+  Clojure: logoOf(siClojure),
   ClojureScript: logoOf(siClojure),
   'C#': ownLogo('C#', '0 0 128 128', csharpLogoPaths),
   'F# and C#': logoOf(siFsharp),

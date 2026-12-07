@@ -20,6 +20,7 @@ export const languagePopularity: Record<string, number> = {
   Lua: 54,
   Scala: 45,
   Elixir: 40,
+  Clojure: 36,
   Haskell: 36,
   Erlang: 34,
   ClojureScript: 32,
