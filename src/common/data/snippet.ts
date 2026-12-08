@@ -56,6 +56,7 @@ Object.entries(grammars).forEach(([name, grammar]) => {
 })
 
 const grammarOfExtension: Record<string, keyof typeof grammars> = {
+  clj: 'clojure',
   cljs: 'clojure',
   cs: 'csharp',
   dart: 'dart',

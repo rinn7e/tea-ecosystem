@@ -115,6 +115,19 @@ describe('destination URL', () => {
     )
   })
 
+  it('opens a link to a retired language name on the language it became', () => {
+    const languageOf = (path: string) => {
+      const { screen } = parseDestination(`http://localhost${path}`)
+      return screen._tag === 'CatalogScreen' ? screen.filter.language : O.none
+    }
+    // ClojureScript entries are filed under Clojure since 2026-12-08
+    expect(languageOf('/?language=ClojureScript')).toEqual(O.some('Clojure'))
+    expect(toUrlString(parse('/?language=ClojureScript'))).toBe(
+      '/?language=Clojure',
+    )
+    expect(languageOf('/?language=Haskell')).toEqual(O.some('Haskell'))
+  })
+
   it('leaves the default statuses out, and writes no choice as all', () => {
     const filterOf = (path: string) => {
       const { screen } = parseDestination(`http://localhost${path}`)
