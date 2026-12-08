@@ -3456,6 +3456,40 @@
     "stars": 401
   },
   {
+    "id": "blazormvu",
+    "name": "BlazorMVU",
+    "language": "C#",
+    "elmFamily": false,
+    "targets": ["web", "ssr"],
+    "tier": "superset",
+    "repo": "https://github.com/Atypical-Consulting/BlazorMVU",
+    "website": "https://atypical-consulting.github.io/BlazorMVU/",
+    "summary": "MVU for Blazor: a base component whose update returns the new model and a Cmd, with keyed subscriptions chosen from the model.",
+    "snippetSource": "https://github.com/Atypical-Consulting/BlazorMVU/blob/main/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "equivalent"
+    },
+    "notes": [
+      "Superset: each MvuComponent<TModel, TMsg> runs its own loop with its own model, which Blazor keeps, so children with state of their own nest inside a parent (the ParentChild and CounterChild examples); PersistPrerenderedState reuses the model computed while prerendering on the server instead of running Init again on the client.",
+      "A component overrides Init and Update (Msg, Model) -> Model, or InitWithCmd and UpdateWithCmd (Msg, Model) -> (Model, Cmd<Msg>); messages are an enum or an abstract record with one case per event, and the view is the Razor markup of the component, read from State (src/BlazorMVU.Core/MvuComponent.cs).",
+      "Cmd<TMsg> is data the component runs after the new model is committed: Cmd.OfTask (success and failure mapped to messages), Cmd.OfMsg, Cmd.OfFunc, Cmd.OfEffect, Cmd.Batch, Cmd.Delay and Cmd.DelayMsg, with a token cancelled when the component goes away.",
+      "Sub is native: Subscriptions(Model) -> Sub<Msg> is read again after each update and diffed by key, so a timer still wanted keeps running, a new one starts and a removed one stops (Sub.Timer, Sub.Every, Sub.Timeout, browser events such as Sub.OnKeyDown, Sub.Custom).",
+      "Ports are equivalent: Dispatch is protected, so the host reaches the loop through Sub.Custom (which receives Dispatch), the browser event module of the package, or a Cmd that calls JS interop, not through a typed port.",
+      "Also offers middleware around each update (Logger, Debounce, Throttle, Persist), time travel (EnableTimeTravel, TravelTo) and state persistence to localStorage."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-08T03:45:38Z",
+    "createdAt": "2023-05-23T07:09:43Z",
+    "updatedAt": "2026-12-06T21:37:19Z",
+    "stars": 14
+  },
+  {
     "id": "layoutz-clojure",
     "name": "Layoutz (Clojure)",
     "language": "Clojure",
