@@ -1908,7 +1908,7 @@
   {
     "id": "re-alm",
     "name": "re-alm",
-    "language": "ClojureScript",
+    "language": "Clojure",
     "elmFamily": false,
     "targets": ["web"],
     "tier": "full",
@@ -2962,7 +2962,7 @@
   {
     "id": "re-frame",
     "name": "re-frame",
-    "language": "ClojureScript",
+    "language": "Clojure",
     "elmFamily": false,
     "targets": ["web"],
     "tier": "full",

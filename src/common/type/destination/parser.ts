@@ -18,6 +18,7 @@ import { pipe } from 'fp-ts/function'
 import * as t from 'io-ts'
 
 import { type ListId, targetOptionsOf } from '@/common/data/catalog'
+import { currentLanguageOf } from '@/common/data/retired-language'
 import { BASE_URL } from '@/common/env'
 import { statuses } from '@/common/type/framework'
 
@@ -177,8 +178,12 @@ const statusesOf = (params: ListingParams): StatusChoice => {
         : defaultStatusChoice()
 }
 
+// A retired name opens the language its entries moved to
+// (`retiredLanguages`)
 const listLanguageOf = (value: string | undefined): O.Option<string> =>
-  value === undefined || value === '' ? O.none : O.some(value)
+  value === undefined || value === ''
+    ? O.none
+    : O.some(currentLanguageOf(value))
 
 const showOf = (value: string | undefined): O.Option<EntryCategory> =>
   value === 'languages' || value === 'frameworks' ? O.some(value) : O.none

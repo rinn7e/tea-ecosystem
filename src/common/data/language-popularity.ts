@@ -23,7 +23,6 @@ export const languagePopularity: Record<string, number> = {
   Clojure: 36,
   Haskell: 36,
   Erlang: 34,
-  ClojureScript: 32,
   'F#': 30,
   Zig: 30,
   OCaml: 26,

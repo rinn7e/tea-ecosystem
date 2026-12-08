@@ -46,7 +46,7 @@ Skip a project, with a one line reason in your report, when it is:
 - a library of an existing column rather than a framework of its own (an Elm package, a router or a component set for a listed framework);
 - not TEA at all: no messages and no update function. A library that shares the vocabulary but fails a hard requirement of the rubric is a candidate for `data/adjacent.json`, not a skip;
 - without a public repository: the fallback to a website is decided by a person (`hasPublicRepo`);
-- in a language that no entry uses yet: its language logo goes in `src/common/data/language-logo/`, which you cannot change. Name it in your report for a person.
+- in a language that no entry uses yet, once `language` names the language it is written in, not where it compiles to (ClojureScript is `Clojure`, as `doc/code-convention.md`, section "Data files", says): its language logo goes in `src/common/data/language-logo/`, which you cannot change. Name it in your report for a person.
 
 ## The branch of the run
 
