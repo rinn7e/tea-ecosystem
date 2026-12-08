@@ -14,7 +14,3 @@
              [(section "Counter" (str "Count: " n))
               br
               (ul ["Press up/down" "Ctrl-Q to quit"])]))})
-```
-(run-app app)                          ;; default options
-(run-app app {:alignment :center})     ;; centered in terminal
-(run-inline app)                       ;; animate in-place, no alt screen
