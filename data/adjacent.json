@@ -1253,6 +1253,38 @@
     "updatedAt": "2026-10-03T22:08:09Z"
   },
   {
+    "id": "tuix",
+    "name": "Tuix",
+    "language": "Elixir",
+    "elmFamily": false,
+    "targets": ["tui"],
+    "tier": "adjacent",
+    "repo": "https://github.com/ryanwinchester/tuix",
+    "website": "https://tuix.hexdocs.pm",
+    "summary": "A terminal UI framework for Elixir with a LiveView-style model: state in assigns, events in callbacks, and a pure render over a tree of boxes and text.",
+    "snippetSource": "https://github.com/ryanwinchester/tuix/blob/master/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "equivalent",
+      "view": "native",
+      "cmd": "missing",
+      "sub": "equivalent",
+      "ports": "managed"
+    },
+    "notes": [
+      "Misses update, Cmd and Sub: the Tuix.App callbacks handle_event/2 and handle_info/2 return only {:noreply, app} or {:stop, reason, app}, with no effect value, so effects run inside the callback (examples/chat.exs calls Process.send_after from handle_event), and timers, Task results and PubSub broadcasts are started by the app itself and arrive in handle_info/2.",
+      "The state is the assigns of the app, changed with assign/2, assign/3 and update/3 and set up in mount/2; messages are event structs (Tuix.Event.Key, Tuix.Event.Mouse, Tuix.Event.Input, Tuix.Event.Select, Tuix.Event.Focus, Tuix.Event.Resize) and any Elixir message.",
+      "render(assigns) is a pure function to a tree of box and text elements, laid out with a flexbox subset and diffed cell by cell.",
+      "Ports are managed: any Elixir process can send a message to the runtime process, which handle_info/2 receives."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-14T23:44:34Z",
+    "stars": 11,
+    "createdAt": "2026-08-14T16:00:37Z",
+    "updatedAt": "2026-08-19T01:39:42Z"
+  },
+  {
     "id": "edifice",
     "name": "Edifice",
     "language": "Python",

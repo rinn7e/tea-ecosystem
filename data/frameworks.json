@@ -3490,6 +3490,39 @@
     "stars": 14
   },
   {
+    "id": "terra",
+    "name": "Terra",
+    "language": "Elixir",
+    "elmFamily": false,
+    "targets": ["tui"],
+    "tier": "full",
+    "repo": "https://github.com/uminocelo/terra",
+    "website": "https://uminocelo.github.io/terra/",
+    "summary": "A zero-dependency terminal UI for Elixir on an Elm-style init, update and view loop, with effects as data and a cell grid that paints only what changed.",
+    "snippetSource": "https://github.com/uminocelo/terra/blob/main/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "managed",
+      "ports": "managed"
+    },
+    "notes": [
+      "use Terra adds the Terra.App behaviour: init/1, update/2, view/1 and an optional event_to_msg/2 that maps key events to the messages of the app (plain atoms and tuples); update/2 returns the next state, {:quit, state} or {state, commands}, and view/1 stays pure.",
+      "Commands are data in Terra.Command that the runtime runs: {:tick, ms, msg}, {:read_file, path, msg}, {:port, cmd, msg}, {:stream, cmd, msg}, {:task, fun, msg}, {:batch, cmds}, {:sequence, cmds}, {:exec, cmd, msg} and {:suspend, msg}; results come back to update/2 as {msg, result}.",
+      "Sub is managed: there is no subscriptions function, but a {:tick, ms, msg} fires once and is returned again from update to repeat, and a {:stream, cmd, msg} is a long-running source that delivers chunks as messages until its exit or a {:port_kill, id, msg} from update.",
+      "Ports are managed: other processes push a message into the loop with Terra.Runtime.send/2.",
+      "Widgets (lists, inputs, tables, forms, trees, modals) are functions of state the app owns that return a view and a documented message; there is no nested-component runtime, by the word of its README."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-14T23:44:34Z",
+    "stars": 6,
+    "createdAt": "2026-12-02T05:07:58Z",
+    "updatedAt": "2026-12-14T20:33:18Z"
+  },
+  {
     "id": "layoutz-clojure",
     "name": "Layoutz (Clojure)",
     "language": "Clojure",
