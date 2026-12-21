@@ -29,8 +29,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2015-05-29T23:53:15Z",
-    "updatedAt": "2026-11-24T01:27:39Z",
-    "stars": 61403
+    "updatedAt": "2026-12-19T21:19:48Z",
+    "stars": 61394
   },
   {
     "id": "use-reducer",
@@ -63,8 +63,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2013-05-24T16:15:54Z",
-    "updatedAt": "2026-12-14T22:17:23Z",
-    "stars": 252594
+    "updatedAt": "2026-12-21T07:38:27Z",
+    "stars": 251536
   },
   {
     "id": "ts-elmish",
@@ -159,7 +159,7 @@
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2017-03-02T19:34:15Z",
     "updatedAt": "2026-12-13T18:48:04Z",
-    "stars": 8339
+    "stars": 8342
   },
   {
     "id": "pinia",
@@ -192,8 +192,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2019-11-18T21:05:01Z",
-    "updatedAt": "2026-12-14T09:01:00Z",
-    "stars": 14784
+    "updatedAt": "2026-12-18T14:52:07Z",
+    "stars": 14789
   },
   {
     "id": "zustand",
@@ -224,7 +224,7 @@
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2019-04-09T09:10:06Z",
     "updatedAt": "2026-12-14T18:42:22Z",
-    "stars": 59126
+    "stars": 59138
   },
   {
     "id": "mobx",
@@ -256,7 +256,7 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2015-03-14T14:31:38Z",
-    "updatedAt": "2026-12-14T13:29:12Z",
+    "updatedAt": "2026-12-17T06:32:56Z",
     "stars": 28206
   },
   {
@@ -386,8 +386,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2015-09-14T15:04:15Z",
-    "updatedAt": "2026-12-14T19:16:55Z",
-    "stars": 30653
+    "updatedAt": "2026-12-21T04:36:52Z",
+    "stars": 30676
   },
   {
     "id": "phoenix-liveview",
@@ -418,8 +418,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2018-09-12T01:27:33Z",
-    "updatedAt": "2026-12-14T22:35:15Z",
-    "stars": 6842
+    "updatedAt": "2026-12-16T17:51:23Z",
+    "stars": 6843
   },
   {
     "id": "yew",
@@ -452,8 +452,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2017-12-16T14:19:02Z",
-    "updatedAt": "2026-12-11T09:41:55Z",
-    "stars": 32872
+    "updatedAt": "2026-12-18T03:13:19Z",
+    "stars": 32883
   },
   {
     "id": "tui-realm",
@@ -517,8 +517,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2023-02-12T21:56:20Z",
-    "updatedAt": "2026-12-14T17:08:55Z",
-    "stars": 23594
+    "updatedAt": "2026-12-18T11:16:31Z",
+    "stars": 23643
   },
   {
     "id": "xilem",
@@ -547,8 +547,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2022-11-16T21:39:15Z",
-    "updatedAt": "2026-12-14T22:15:32Z",
-    "stars": 5644
+    "updatedAt": "2026-12-15T12:45:06Z",
+    "stars": 5654
   },
   {
     "id": "brick",
@@ -580,8 +580,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2015-05-09T08:23:44Z",
-    "updatedAt": "2026-12-02T17:19:00Z",
-    "stars": 1746
+    "updatedAt": "2026-12-15T21:19:11Z",
+    "stars": 1747
   },
   {
     "id": "bonsai",
@@ -613,7 +613,7 @@
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2019-11-18T11:14:17Z",
     "updatedAt": "2026-11-03T18:14:17Z",
-    "stars": 1473
+    "stars": 1479
   },
   {
     "id": "bloc",
@@ -646,8 +646,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2018-10-07T19:32:59Z",
-    "updatedAt": "2026-12-14T00:52:47Z",
-    "stars": 12497
+    "updatedAt": "2026-12-17T21:24:18Z",
+    "stars": 12493
   },
   {
     "id": "mvikotlin",
@@ -680,7 +680,7 @@
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2021-12-10T14:53:46Z",
     "updatedAt": "2026-11-01T17:48:19Z",
-    "stars": 1037
+    "stars": 1036
   },
   {
     "id": "orbit-mvi",
@@ -712,7 +712,7 @@
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2020-12-22T11:01:18Z",
     "updatedAt": "2026-08-31T13:28:55Z",
-    "stars": 1348
+    "stars": 1354
   },
   {
     "id": "workflow",
@@ -744,8 +744,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2020-06-02T17:23:30Z",
-    "updatedAt": "2026-12-11T23:39:06Z",
-    "stars": 1122
+    "updatedAt": "2026-12-18T22:52:35Z",
+    "stars": 1123
   },
   {
     "id": "reswift",
@@ -775,7 +775,7 @@
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2015-12-15T07:50:56Z",
     "updatedAt": "2024-04-22T14:51:58Z",
-    "stars": 7579
+    "stars": 7580
   },
   {
     "id": "reactorkit",
@@ -1020,8 +1020,8 @@
     "verified": true,
     "discoveredAt": "2026-11-14T00:57:05Z",
     "createdAt": "2015-09-14T15:04:15Z",
-    "updatedAt": "2026-12-14T19:16:55Z",
-    "stars": 30653
+    "updatedAt": "2026-12-21T04:36:52Z",
+    "stars": 30676
   },
   {
     "id": "aardvark-media",
@@ -1051,7 +1051,7 @@
     ],
     "verified": true,
     "discoveredAt": "2026-11-14T10:00:55Z",
-    "stars": 50,
+    "stars": 51,
     "createdAt": "2017-01-10T12:04:38Z",
     "updatedAt": "2026-12-09T09:16:48Z"
   },
@@ -1085,7 +1085,7 @@
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2023-12-13T13:41:08Z",
     "updatedAt": "2026-03-18T19:07:05Z",
-    "stars": 473
+    "stars": 474
   },
   {
     "id": "relm4",
@@ -1118,8 +1118,8 @@
     "verified": true,
     "discoveredAt": "2026-11-13T07:24:58Z",
     "createdAt": "2021-06-06T13:26:26Z",
-    "updatedAt": "2026-12-14T15:42:08Z",
-    "stars": 2011
+    "updatedAt": "2026-12-18T15:42:06Z",
+    "stars": 2012
   },
   {
     "id": "seed",
@@ -1317,6 +1317,6 @@
     "discoveredAt": "2026-11-24T00:54:00Z",
     "createdAt": "2021-01-21T22:26:21Z",
     "updatedAt": "2026-09-23T09:19:01Z",
-    "stars": 512
+    "stars": 514
   }
 ]
