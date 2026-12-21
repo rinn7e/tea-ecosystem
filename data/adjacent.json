@@ -1285,6 +1285,38 @@
     "updatedAt": "2026-08-19T01:39:42Z"
   },
   {
+    "id": "relm",
+    "name": "relm",
+    "language": "Rust",
+    "elmFamily": false,
+    "targets": ["desktop"],
+    "tier": "adjacent",
+    "repo": "https://github.com/antoyo/relm",
+    "summary": "An asynchronous GUI library for Rust on GTK, inspired by Elm: a widget holds its model and an update that changes it in place and runs its effects itself.",
+    "snippetSource": "https://github.com/antoyo/relm/blob/master/relm-examples/examples/buttons-attribute.rs",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "equivalent",
+      "view": "equivalent",
+      "cmd": "equivalent",
+      "sub": "equivalent",
+      "ports": "managed"
+    },
+    "notes": [
+      "Misses update, Cmd and Sub: the Update trait has fn update(&mut self, event: Self::Msg), which returns nothing, so effects run inside it (the README example calls gtk::main_quit() there), and results come back by emitting messages on relm.stream() or a Channel; there is no command value (src/state/mod.rs).",
+      "Sub is equivalent: fn subscriptions(&mut self, relm) is called once when the component is created, to spawn futures and streams, and relm::interval(stream, ms, constructor) keeps a GLib timeout that always returns ControlFlow::Continue, so the runtime starts a source but does not stop it, and it is not a function of the model (src/lib.rs).",
+      "The model is a struct the widget holds, created by fn model(relm, param) and changed in place in update; messages are an enum with #[derive(Msg)].",
+      "View is equivalent: fn view(relm, model) -> Self creates retained GTK widgets once, and the #[widget] attribute with view! binds widget properties to model fields, which it sets again after update, rather than returning a view tree.",
+      "Ports are managed: relm::init returns a Component whose emit(msg) sends a message into the running widget from outside (src/component.rs)."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-21T13:42:40Z",
+    "stars": 2442,
+    "createdAt": "2017-02-10T03:45:15Z",
+    "updatedAt": "2026-07-23T15:17:57Z"
+  },
+  {
     "id": "edifice",
     "name": "Edifice",
     "language": "Python",

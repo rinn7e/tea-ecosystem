@@ -3523,6 +3523,39 @@
     "updatedAt": "2026-12-17T11:22:10Z"
   },
   {
+    "id": "elmo",
+    "name": "Elmo",
+    "language": "Kotlin",
+    "elmFamily": false,
+    "targets": ["mobile"],
+    "tier": "full",
+    "repo": "https://github.com/bobymicroby/elmo",
+    "summary": "The Elm Architecture for Android on RxJava: a pure update returns the new model and a command, which the Sandbox runs and turns back into messages.",
+    "snippetSource": "https://github.com/bobymicroby/elmo/blob/master/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "missing",
+      "cmd": "native",
+      "sub": "managed",
+      "ports": "managed"
+    },
+    "notes": [
+      "effect.Update has update(msg: Message, model: Model): Return<Model, Command>, where Return is Pure(model) or Effect(model, cmd); the model is an immutable data class and messages and commands are sealed classes (elmo/src/main/kotlin/dev/boby/elmo/effect/Update.kt, Data.kt).",
+      "Cmd: a command is a value that the Sandbox hands to call(cmd: Command): Observable<out Message>, subscribed on the updateScheduler, and every message it emits goes back into the loop; onUnhandledError(cmd, t) turns a failure into a message (elmo/src/main/kotlin/dev/boby/elmo/Elmo.kt).",
+      "Sub is managed: there is no function of the model, but Sandbox.create takes subscriptions: Observable<out Message>, which the runtime merges into the loop and disposes with the Sandbox.",
+      "Headless: View<Model> is a render callback, view(model), that an Activity implements to set its Android views, so view is missing, as for Mobius and Elmslie.",
+      "Ports are managed: Sandbox.accept(msg) sends a message into the running loop from outside, and dispose() stops it.",
+      "A pure.Update with no commands is also offered, for programs with no side effects."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-21T13:42:40Z",
+    "stars": 65,
+    "createdAt": "2019-05-14T09:33:06Z",
+    "updatedAt": "2024-10-01T10:06:35Z"
+  },
+  {
     "id": "layoutz-clojure",
     "name": "Layoutz (Clojure)",
     "language": "Clojure",
