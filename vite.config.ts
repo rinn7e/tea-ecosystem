@@ -20,8 +20,9 @@ const lastUpdatedTime = (): string => {
 // server is never counted. No cookies and no personal data, so no consent
 // banner. The token is public (it ships in every page), and `spa` counts
 // each move of the app as a page view. The site is set to "Enable with JS
-// Snippet installation" in the Web Analytics of `rinn7e.com`: the traffic
-// goes straight to GitHub Pages, so Cloudflare cannot inject it.
+// Snippet installation" in the Web Analytics of `rinn7e.com`: keep it so
+// while this script is here, as Cloudflare proxies the site and its
+// automatic setup would add the script a second time.
 const cloudflareWebAnalytics = (): Plugin => ({
   name: 'cloudflare-web-analytics',
   apply: 'build',

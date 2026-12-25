@@ -223,6 +223,6 @@ The privacy page (`/privacy`, `src/screen/privacy-screen/component.tsx`) lists e
   1. A request from the browser to another host: a `fetch`, a script, a stylesheet, a font or an image from a CDN, an embed (a video, a comment widget, a map).
   2. Something kept in the browser: a cookie, `localStorage`, `sessionStorage`, IndexedDB, a cache.
   3. A new analytics or monitoring tool, also one turned on outside the code, in the Cloudflare dashboard (Zaraz, a second analytics product, a change of what Web Analytics collects).
-  4. A move to another host than Cloudflare.
-- Today the list is: Cloudflare (hosting and Web Analytics), the GitHub API (the star count, `src/common/util/repo-stars.ts`), and one value in `localStorage` (the cached star count, from the same file).
+  4. A move of the hosting: off GitHub Pages, or off the Cloudflare proxy in front of it.
+- Today the list is: GitHub Pages (the host), Cloudflare (the proxy in front of it, and Web Analytics), the GitHub API (the star count, `src/common/util/repo-stars.ts`), and one value in `localStorage` (the cached star count, from the same file).
 - `tests/screen/privacy-screen/disclosure.test.ts` fails when a file of `src/` or `index.html` starts making requests, keeping data in the browser or loading an asset from another host and is not in its list. Fix it by updating the page first, then adding the file to the list of the test. The test cannot see the dashboard (item 3) or the hosting (item 4): those stay a rule for review.

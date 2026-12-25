@@ -55,11 +55,17 @@ const PrivacyComponent = (_props: Props) => (
           label: 'Hosting',
           children: (
             <>
-              The site is served by Cloudflare, which handles each request (and
-              so sees your IP address) to deliver the page, under the{' '}
+              The site is hosted on GitHub Pages and delivered through
+              Cloudflare. Both handle requests for its pages, so both may see
+              your IP address, under the{' '}
               {externalLinkView({
                 href: 'https://www.cloudflare.com/privacypolicy/',
                 label: 'Cloudflare privacy policy',
+              })}{' '}
+              and the{' '}
+              {externalLinkView({
+                href: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+                label: 'GitHub privacy statement',
               })}
               .
             </>
