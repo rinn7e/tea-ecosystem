@@ -3,5 +3,10 @@
     "repo": "https://github.com/ows4444/tui",
     "rejectedAt": "2026-11-25",
     "reason": "A well made Go TUI framework, but its loop is the one of Bubble Tea, which the catalog already lists with three other Go TUI frameworks, and with 0 stars it does not stand out from them yet. Not a no for good: once it has more users or brings something new to the architecture, open an issue or a pull request and it is welcome to join."
+  },
+  {
+    "repo": "https://github.com/bobymicroby/elmo",
+    "rejectedAt": "2026-12-25",
+    "reason": "A sound TEA for Android (a pure update that returns the model and a command), but it has had no push for two years (the last ones only changed the README) and it is built on RxJava 2, while Elmslie, Mobius.kt and Tea-bag do the same with coroutines. Its one idea of its own: an update must turn any error a command did not handle into a message (onUnhandledError). Welcome back if the work on it starts again."
   }
 ]
