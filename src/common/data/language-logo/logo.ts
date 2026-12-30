@@ -27,6 +27,7 @@ import {
 import { csharpLogoPaths } from './csharp'
 import { javaLogoPaths } from './java'
 import { leanLogoPaths } from './lean'
+import { moonbitLogoPaths } from './moonbit'
 import { type LogoPath } from './path'
 import { powershellLogoPaths } from './powershell'
 import { rocLogoPaths } from './roc'
@@ -156,6 +157,7 @@ const logos: Record<string, LanguageLogo> = {
   PowerShell: ownLogo('PowerShell', '0 0 128 128', powershellLogoPaths),
   Roc: ownLogo('Roc', '0 0 52 53', rocLogoPaths),
   Lean: ownLogo('Lean', '0 0 240 114', leanLogoPaths),
+  MoonBit: ownLogo('MoonBit', '0 0 410 468', moonbitLogoPaths),
   Sky: ownLogo('Sky', '0 0 64 64', skyLogoPaths),
 }
 

@@ -26,7 +26,7 @@ import typescript from 'highlight.js/lib/languages/typescript'
 
 // The grammars the examples need. Some languages have none in highlight.js
 // and read well in the grammar of a close relative: PureScript, Lean and
-// Monad as Haskell, Roc and Sky as Elm, Odin as Go, Zig as Rust.
+// Monad as Haskell, Roc and Sky as Elm, Odin as Go, MoonBit and Zig as Rust.
 const grammars = {
   clojure,
   csharp,
@@ -71,6 +71,7 @@ const grammarOfExtension: Record<string, keyof typeof grammars> = {
   jsx: 'javascript',
   kt: 'kotlin',
   lean: 'haskell',
+  mbt: 'rust',
   mo: 'haskell',
   ml: 'ocaml',
   odin: 'go',

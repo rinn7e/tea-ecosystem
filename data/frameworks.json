@@ -3622,5 +3622,37 @@
     "createdAt": "2023-11-05T11:49:55Z",
     "updatedAt": "2026-12-27T14:18:40Z",
     "stars": 6
+  },
+  {
+    "id": "rabbita",
+    "name": "Rabbita",
+    "language": "MoonBit",
+    "elmFamily": false,
+    "targets": ["web", "ssr"],
+    "tier": "superset",
+    "repo": "https://github.com/moonbit-community/rabbita",
+    "website": "https://moonbit-community.github.io/rabbita/",
+    "summary": "A MoonBit web framework with an Elm-style loop and incremental views, formerly Rabbit-TEA.",
+    "snippetSource": "https://github.com/moonbit-community/rabbita/blob/main/doc/using_subscriptions/readme.mbt.md#basic-shape",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "equivalent"
+    },
+    "notes": [
+      "elmish takes an initial model, a view that builds Html and an update that returns (Model, Cmd). Both functions receive an Emit[Msg] that turns a message into a command (https://github.com/moonbit-community/rabbita/blob/main/rabbita/top.mbt).",
+      "The viewport example uses a Msg enum and a Model record. The runtime starts and stops listeners as they appear in or disappear from the Sub returned by subscriptions (https://github.com/moonbit-community/rabbita/blob/main/doc/using_subscriptions/readme.mbt.md).",
+      "perform runs an async task and maps its result to a command. For host interop, custom_cmd gives an effect access to the scheduler. Emit builds a Cmd, so calling it alone does not dispatch a message (https://github.com/moonbit-community/rabbita/blob/main/rabbita/cmd/pkg.generated.mbti).",
+      "Superset: Components can keep their own state with create_state and compose incremental views with Val. Equal results stop propagating. App::render and App::hydrate add experimental server rendering and hydration (https://github.com/moonbit-community/rabbita/blob/main/rabbita/top.mbt)."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-30T07:25:40Z",
+    "createdAt": "2024-10-08T10:48:35Z",
+    "updatedAt": "2026-12-29T15:09:22Z",
+    "stars": 140
   }
 ]
